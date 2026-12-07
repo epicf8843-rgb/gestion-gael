@@ -1,0 +1,8 @@
+Gestion Gael – application web installable
+
+1. Mettez ces fichiers en ligne (gratuit) :
+   - Netlify Drop : ouvrez app.netlify.com/drop et glissez-y ce dossier.
+   - ou GitHub Pages / Cloudflare Pages / Vercel.
+   Vous obtenez une adresse en https://...
+2. Sur l'iPhone : ouvrez cette adresse dans Safari,
+   touchez Partager, puis « Sur l'écran d'accueil ».

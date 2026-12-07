@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gestion Gael</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestion Gael">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F3F6FD;--cd:#fff;--tx:#0F1B3D;--mu:#3B4A72;--bd:#E3E9F6;--in:#1D4ED8;--out:#B45309;--inbg:#E3EBFD;--outbg:#FBEBDD;--er:#B42318;--erbg:#FDECEA;--ib:#8FA0C8;--lk:#1D4ED8;--rd:#B42318;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1226;--cd:#141D38;--tx:#EAF0FF;--mu:#A9B8DA;--bd:#26335A;--in:#8FB0FF;--out:#F5A25D;--inbg:#1E2D5C;--outbg:#3A2A18;--er:#FF9C94;--erbg:#3A1A1A;--ib:#4A5C8F;--lk:#8FB0FF;--rd:#FF8080;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1226;--cd:#141D38;--tx:#EAF0FF;--mu:#A9B8DA;--bd:#26335A;--in:#8FB0FF;--out:#F5A25D;--inbg:#1E2D5C;--outbg:#3A2A18;--er:#FF9C94;--erbg:#3A1A1A;--ib:#4A5C8F;--lk:#8FB0FF;--rd:#FF8080;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#1D4ED8;z-index:10}
+#app{max-width:480px;margin:0 auto;padding-bottom:96px}
+.hd{background:#1D4ED8;color:#fff;padding:12px 16px 64px}
+.hd.t{padding-bottom:44px}.hd.c{text-align:center;padding:40px 20px 72px}
+.hd.b{display:flex;align-items:center;gap:4px;padding-left:8px}
+.hd h1{margin:0;font-size:20px;line-height:28px}
+.hd p{margin:0}.sm{font-size:14px}.big{font-size:38px!important;font-weight:700;line-height:46px}
+.rw{display:flex;align-items:center;justify-content:space-between}
+.bk{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.lg{width:56px;height:56px;border-radius:16px;background:#fff;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.hd .nm{display:inline-block;background:#fff;color:#B42318;border-radius:12px;padding:2px 16px;font-size:28px;font-weight:700;line-height:34px}
+.rd{color:var(--rd)}
+.cd{background:var(--cd);border-radius:20px;padding:20px;margin:-40px 16px 16px;position:relative;box-shadow:0 8px 24px rgba(15,27,61,.12)}
+.cd.n{margin-top:0}
+.cd h2{margin:0 0 12px;font-size:18px;line-height:24px}
+.cd p{margin:0 0 8px;color:var(--mu);font-size:14px}
+.fl{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.fl label{font-size:14px;font-weight:600}
+input,select{height:52px;width:100%;border:1.5px solid var(--ib);border-radius:12px;padding:0 14px;font:inherit;background:var(--cd);color:var(--tx)}
+input:focus,select:focus{outline:3px solid #BFD3FF;border-color:#1D4ED8}
+.pw{position:relative}.pw input{padding-right:52px}
+.ey{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--mu);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bt{width:100%;height:52px;border:0;border-radius:12px;background:#1D4ED8;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.bt.s{background:transparent;color:var(--lk);border:1.5px solid var(--lk);margin-top:10px}.bt.o{background:#B45309}
+.er{background:var(--erbg);color:var(--er);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.ln{border:0;background:none;color:var(--lk);font:inherit;font-weight:600;padding:12px 8px;cursor:pointer}
+.ft{text-align:center;color:var(--mu);font-size:14px;margin:0 16px}
+.ac{display:flex;gap:12px;margin:-28px 16px 0;position:relative}
+.ac button{flex:1;height:56px;border:0;border-radius:16px;background:var(--cd);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(15,27,61,.12)}
+.st{display:flex;gap:12px;margin:16px}.st div{flex:1;background:var(--cd);border-radius:16px;padding:12px 14px}.st small{display:block;color:var(--mu);font-size:13px}.st b{font-size:17px}
+h3{margin:8px 16px 10px;font-size:18px}
+.pls{display:flex;gap:8px;margin:0 16px 12px}
+.pl{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--lk);background:var(--cd);color:var(--lk);font:inherit;font-weight:600;cursor:pointer}.pl.on{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
+.ls{background:var(--cd);border-radius:16px;margin:0 16px;padding:0 14px}
+.tr{width:100%;min-height:72px;display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--bd);background:none;padding:10px 0;text-align:left;font:inherit;color:var(--tx);cursor:pointer}.tr:last-child{border-bottom:0}
+.ic{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.tr .m{flex:1;min-width:0;display:flex;flex-direction:column}.tr .r{display:flex;flex-direction:column;align-items:flex-end}
+.tr small{font-size:12px;color:var(--mu)}.tr .p{font-size:12px;font-weight:600;color:var(--lk)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}.kv span{color:var(--mu)}.kv b{text-align:right}
+.ok{display:flex;align-items:center;gap:8px;color:var(--in);font-weight:700;margin-bottom:4px}
+.tab{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tab div{max-width:480px;margin:auto;display:flex}
+.tab button{flex:1;min-height:60px;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}.tab .on{color:var(--lk)}
+.cn{display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--tx);text-decoration:none}.cn small{display:block;color:var(--mu);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(()=>{
+const EMAIL="",TEL="";
+const mem={},st={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const J=(k,d)=>{try{return JSON.parse(st.get(k))||d}catch(e){return d}};
+const U=J("gg:u",{});
+const S={v:"login",user:null,d:null,kind:"in",sel:null,flt:"all",show:false};
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sha=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}};
+const load=m=>{S.user=m;S.d=J("gg:d:"+m,{tx:[],bal:0,cur:"$"})};
+const save=()=>st.set("gg:d:"+S.user,JSON.stringify(S.d));
+const fmt=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+S.d.cur;
+const num=v=>Number(String(v).replace(/\s/g,"").replace(",","."));
+const r2=x=>Math.round(x*100)/100;
+const KIND={in:"Dépôt",out:"Retrait",init:"Budget de départ"};
+const IC={back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',dn:'<path d="M12 5v14M5 12l7 7 7-7"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',ok:'<circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',wal:'<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="14" r="1.2"/>'};
+const svg=(k,z=22,c="currentColor")=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const fld=(id,l,t,ph,x="")=>`<div class="fl"><label for="${id}">${l}</label><input id="${id}" name="${id}" type="${t}" placeholder="${ph}" ${x}></div>`;
+const pw=(id,l,ph)=>`<div class="fl"><label for="${id}">${l}</label><div class="pw"><input id="${id}" name="${id}" type="password" placeholder="${ph}"><button type="button" class="ey" data-act="show" aria-label="Afficher ou masquer le mot de passe">${svg("eye")}</button></div></div>`;
+const kv=(a,b,x="")=>`<div class="kv"><span>${a}</span><b ${x}>${b}</b></div>`;
+const ER='<div id="er" class="er" role="alert" hidden></div>';
+const hb=(t,to)=>`<header class="hd b"><button class="bk" data-act="go:${to}" aria-label="Retour">${svg("back")}</button><h1>${t}</h1></header>`;
+const login=()=>`<header class="hd c"><div class="lg">${svg("wal",30,"#1D4ED8")}</div><h1 class="nm">Gestion Gael</h1><p>Gardez le contrôle de vos finances.</p></header>
+<main class="cd"><h2>Connexion</h2><form data-f="login">${fld("em","E-mail","email","nom@exemple.com")}${pw("pw","Mot de passe","6 caractères minimum")}${ER}<button class="bt">Se connecter</button></form></main>
+<p class="ft">Pas encore de compte ? <button class="ln" data-act="go:signup">Créer un compte</button><br><button class="ln" data-act="go:about">À propos et aide</button></p>`;
+const signup=()=>`${hb("Créer un compte","login")}<main class="cd"><form data-f="signup">${fld("nm","Nom complet","text","Votre nom")}${fld("em","E-mail","email","nom@exemple.com")}${pw("pw","Mot de passe","6 caractères minimum")}${pw("p2","Confirmer le mot de passe","Retapez le mot de passe")}${ER}<button class="bt">Créer mon compte</button></form></main>`;
+const row=t=>{const p=t.type!=="out";return`<button class="tr" data-act="r:${t.id}"><span class="ic" style="background:var(--${p?"inbg":"outbg"});color:var(--${p?"in":"out"})">${svg(p?"dn":"up",20)}</span><span class="m"><b>${esc(t.motif)}</b><small>${t.jour} ${t.ds} · ${t.h.slice(0,5)}</small><span class="p">Voir la preuve</span></span><span class="r"><b style="color:var(--${p?"in":"out"})">${p?"+":"−"}${fmt(t.amt)}</b><small>Solde : ${fmt(t.a)}</small></span></button>`};
+const home=()=>{const d=S.d,has=d.tx.length>0,rv=d.tx.filter(t=>t.type!=="out").reduce((a,t)=>a+t.amt,0),dp=d.tx.filter(t=>t.type==="out").reduce((a,t)=>a+t.amt,0);
+const rows=d.tx.filter(t=>S.flt==="all"||(S.flt==="in"?t.type!=="out":t.type==="out")).slice().reverse();
+const nm=esc((U[S.user]?.name||"").split(" ")[0]);
+return`<header class="hd ${has?"t":""}"><div class="rw"><h1>Tableau de bord</h1><button class="bk" data-act="logout" aria-label="Se déconnecter">${svg("out")}</button></div><p class="sm">Bonjour, ${nm}</p><p class="sm" style="margin-top:12px">Solde restant</p><p class="big">${fmt(d.bal)}</p>${has?`<p class="sm">Budget de départ : ${fmt(d.tx[0].amt)}</p>`:""}</header>`+(has?
+`<div class="ac"><button style="color:var(--in)" data-act="open:in">+ Dépôt</button><button style="color:var(--out)" data-act="open:out">− Retrait</button></div>
+<div class="st"><div><small>Revenus</small><b style="color:var(--in)">${fmt(rv)}</b></div><div><small>Dépenses</small><b style="color:var(--out)">${fmt(dp)}</b></div></div>
+<h3>Historique des transactions</h3><div class="pls">${[["all","Tout"],["in","Revenus"],["out","Dépenses"]].map(([k,l])=>`<button class="pl ${S.flt===k?"on":""}" data-act="f:${k}">${l}</button>`).join("")}</div>
+<div class="ls">${rows.length?rows.map(row).join(""):'<p style="padding:16px 0;margin:0;color:var(--mu)">Aucune transaction.</p>'}</div>`
+:`<main class="cd"><h2>Commencez votre épargne</h2><p>Définissez votre budget d’épargne de départ. Chaque dépôt ou retrait sera ensuite ajouté automatiquement, avec une preuve.</p><form data-f="start">${fld("am",`Budget de départ (${esc(d.cur)})`,"text","Ex. 500",'inputmode="decimal"')}${ER}<button class="bt">Démarrer mon épargne</button></form></main>`)};
+const form=()=>{const i=S.kind==="in";return`${hb(i?"Nouveau dépôt":"Nouveau retrait","home")}<main class="cd"><form data-f="tx">${kv("Solde actuel",fmt(S.d.bal))}<div style="height:14px"></div>${fld("am",`Montant (${esc(S.d.cur)})`,"text","0,00",'inputmode="decimal"')}${fld("mo","Motif","text","Ex. Salaire, loyer, imprévu…",'maxlength="80"')}${kv("Solde après la transaction","—",'id="af"')}<p style="margin-top:10px">Le jour, la date et l’heure sont enregistrés automatiquement.</p>${ER}<button class="bt ${i?"":"o"}">${i?"Confirmer le dépôt":"Confirmer le retrait"}</button></form></main>`};
+const proof=t=>`Preuve de transaction · Gestion Gael\nRéférence : ${t.ref}\nType : ${KIND[t.type]}\nMontant : ${fmt(t.amt)}\nMotif : ${t.motif}\nJour : ${t.jour}\nDate : ${t.dl}\nHeure : ${t.h}\nSolde avant : ${fmt(t.b)}\nSolde restant : ${fmt(t.a)}`;
+const receipt=()=>{const t=S.d.tx.find(x=>x.id===S.sel);return`${hb("Preuve de transaction","home")}<main class="cd"><div class="ok">${svg("ok")}Transaction enregistrée</div>${kv("Référence",t.ref)}${kv("Type",KIND[t.type])}${kv("Montant",fmt(t.amt))}${kv("Motif",esc(t.motif))}${kv("Jour",t.jour)}${kv("Date",t.dl)}${kv("Heure",t.h)}${kv("Solde avant",fmt(t.b))}${kv("Solde restant",fmt(t.a))}<div style="height:16px"></div><button class="bt s" data-act="copy" style="margin:0 0 10px">Copier la preuve</button><button class="bt" data-act="go:home">Retour au tableau de bord</button></main>`};
+const cn=(ic,l,v,h)=>`<${v?"a":"div"} class="cn" ${v?`href="${h}"`:""}><span class="ic" style="background:var(--inbg);color:var(--in)">${svg(ic,20)}</span><span><small>${l}</small><b style="color:var(--lk)">${v?esc(v):"[À RENSEIGNER]"}</b></span></${v?"a":"div"}>`;
+const about=()=>`${hb("À propos et contact",S.user?"home":"login")}<main class="cd"><h2>À propos du projet</h2><p><b class="rd">Gestion Gael</b> est une application d’épargne et de gestion financière : suivez vos dépôts et vos retraits et gardez une vue claire de votre solde, avec une preuve pour chaque action.</p>${kv("Version","[À RENSEIGNER]")}${kv("Équipe","[À RENSEIGNER]")}<p style="margin-top:10px">Vos données sont enregistrées uniquement sur cet appareil.</p></main>
+<section class="cd n"><h2>Un problème ? Contactez-nous</h2>${cn("mail","E-mail",EMAIL,"mailto:"+EMAIL)}${cn("tel","Téléphone / WhatsApp",TEL,"tel:"+TEL)}</section>
+<section class="cd n"><h2>Installer sur iPhone</h2><p>Ouvrez cette page dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».</p></section>
+${S.user?`<section class="cd n"><h2>Réglages</h2><div class="fl"><label for="cur">Devise</label><select id="cur">${["$","FC","€"].map(c=>`<option ${S.d.cur===c?"selected":""}>${c}</option>`).join("")}</select></div></section>`:""}`;
+const nav=()=>`<nav class="tab"><div><button class="${S.v==="home"?"on":""}" data-act="go:home">${svg("home")}Accueil</button><button class="${S.v==="about"?"on":""}" data-act="go:about">${svg("info")}À propos</button></div></nav>`;
+const V={login,signup,home,form,receipt,about};
+function render(){app.innerHTML=V[S.v]()+(S.user&&(S.v==="home"||S.v==="about")?nav():"");scrollTo(0,0)}
+const err=m=>{const e=document.getElementById("er");if(e){e.textContent=m;e.hidden=!m}};
+function mk(type,amt,motif){const d=new Date(),n=S.d.tx.length+1,p=x=>String(x).padStart(2,"0"),j=d.toLocaleDateString("fr-FR",{weekday:"long"}),a=r2(type==="out"?S.d.bal-amt:S.d.bal+amt);
+const t={id:n,type,amt,motif,jour:j[0].toUpperCase()+j.slice(1),dl:d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}),ds:d.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}),h:d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),b:S.d.bal,a,ref:"GF-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+String(n).padStart(4,"0")};
+S.d.tx.push(t);S.d.bal=a;save();S.sel=n;S.v="receipt";render()}
+async function sub(f,F){const g=k=>String(F.get(k)||"").trim();
+if(f==="login"){const m=g("em").toLowerCase(),u=U[m];if(!u||u.h!==await sha(m+g("pw")))return err("E-mail ou mot de passe invalide.");load(m);st.set("gg:s",m);S.v="home";render()}
+else if(f==="signup"){const m=g("em").toLowerCase(),p=String(F.get("pw")||"");
+if(!g("nm"))return err("Indiquez votre nom complet.");if(!/\S+@\S+\.\S+/.test(m))return err("Saisissez une adresse e-mail valide.");if(U[m])return err("Un compte existe déjà avec cet e-mail.");if(p.length<6)return err("Le mot de passe doit contenir au moins 6 caractères.");if(p!==String(F.get("p2")||""))return err("Les deux mots de passe ne correspondent pas.");
+U[m]={name:g("nm"),h:await sha(m+p)};st.set("gg:u",JSON.stringify(U));load(m);st.set("gg:s",m);S.v="home";render()}
+else if(f==="start"){const a=r2(num(g("am")));if(!(a>0))return err("Saisissez un montant supérieur à 0.");mk("init",a,"Budget d’épargne de départ")}
+else{const a=r2(num(g("am")));if(!(a>0))return err("Saisissez un montant supérieur à 0.");if(!g("mo"))return err("Indiquez le motif de la transaction.");if(S.kind==="out"&&a>S.d.bal)return err("Solde insuffisant : le retrait dépasse votre solde.");mk(S.kind,a,g("mo"))}}
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target.dataset.f;if(f)sub(f,new FormData(e.target))});
+document.addEventListener("input",e=>{if(S.v==="form"&&e.target.id==="am"){const a=r2(num(e.target.value)),x=document.getElementById("af");x.textContent=a>0?fmt(S.kind==="out"?S.d.bal-a:S.d.bal+a):"—"}});
+document.addEventListener("change",e=>{if(e.target.id==="cur"){S.d.cur=e.target.value;save();render()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const[a,p]=b.dataset.act.split(":");
+if(a==="go"){S.v=p;render()}
+else if(a==="logout"){S.user=S.d=null;st.set("gg:s","");S.v="login";render()}
+else if(a==="show"){S.show=!S.show;document.querySelectorAll(".pw input").forEach(i=>i.type=S.show?"text":"password")}
+else if(a==="open"){S.kind=p;S.v="form";render()}
+else if(a==="r"){S.sel=+p;S.v="receipt";render()}
+else if(a==="f"){S.flt=p;render()}
+else if(a==="copy"){const t=S.d.tx.find(x=>x.id===S.sel);try{navigator.clipboard.writeText(proof(t)).then(()=>b.textContent="Preuve copiée")}catch(x){}}});
+const s=st.get("gg:s");if(s&&U[s]){load(s);S.v="home"}
+render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
